@@ -5,12 +5,9 @@
 #   Batch: vsim -c -do "do sim/run_alu.do; quit -f"
 #   GUI:   do sim/run_alu.do
 
-onerror {quit -code 1}
-
-if {[file exists work]} {
-    vdel -lib work -all
-}
-vlib work
+onerror {quit -code 1 -f}
+onbreak {quit -code 1 -f}
+if {![file exists work]} {vlib work}
 vmap work work
 
 # 1. Compile package first

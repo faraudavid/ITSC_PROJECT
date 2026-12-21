@@ -129,4 +129,41 @@ package cpu_pkg;
     S_HALT   = 3'd5
   } state_t;
 
+  // --------------------------------------------------------------------------
+  // Datapath multiplexer selector types (docs/architecture.md Section 3.5)
+  // --------------------------------------------------------------------------
+  typedef enum logic {
+    A_ALU = 1'b0,  // alu_result
+    A_REG = 1'b1   // reg_r_val (X or Y)
+  } a_src_t;
+
+  typedef enum logic [1:0] {
+    R_SEXT = 2'd0,  // sext_imm (MOV r, imm9)
+    R_ACC  = 2'd1,  // A (MOV r, A)
+    R_MEM  = 2'd2   // dmem_rdata (LOAD, LDS, POP)
+  } r_src_t;
+
+  typedef enum logic [1:0] {
+    PC_INC    = 2'd0,  // pc_next (PC + 1)
+    PC_TARGET = 2'd1,  // target_addr ({6'b0, IR[9:0]})
+    PC_MEM    = 2'd2   // dmem_rdata (RET)
+  } pc_src_t;
+
+  typedef enum logic {
+    SP_MAR = 1'b0,  // MAR (holding sp_dec for PUSH / JMP)
+    SP_INC = 1'b1   // sp_inc (SP + 1 for POP / RET)
+  } sp_src_t;
+
+  typedef enum logic [1:0] {
+    MAR_ZEXT   = 2'd0,  // zext_imm ({7'b0, IR[8:0]}) for LOAD / STORE
+    MAR_SP_OFF = 2'd1,  // sp_off (SP + sext_imm) for LDS / STS
+    MAR_SP_DEC = 2'd2,  // sp_dec (SP - 1) for PUSH / JMP
+    MAR_SP_CUR = 2'd3   // SP for POP / RET
+  } mar_src_t;
+
+  typedef enum logic {
+    WD_REG = 1'b0,  // reg_r_val (STORE, STS, PUSH)
+    WD_PC  = 1'b1   // PC (JMP pushes PC_next)
+  } wdata_src_t;
+
 endpackage : cpu_pkg

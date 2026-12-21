@@ -1,0 +1,27 @@
+# Verilator and ModelSim/Questa build and run output
+obj_dir/
+work/
+vsim.wlf
+transcript
+modelsim.ini
+*.o
+*.a
+*.d
+Vtb_*
+core
+core.[0-9]*
+
+# Waveform captures
+*.vcd
+*.fst
+*.wlf
+
+# Logs, temporary files and editor artifacts
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.DS_Store

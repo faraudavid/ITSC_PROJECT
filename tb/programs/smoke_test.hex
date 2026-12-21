@@ -1,0 +1,8 @@
+41F6 // MOV X, -10
+4203 // MOV Y, 3
+4400 // MOV A, X
+0200 // ADD Y        ; -7, FLAGS=N
+4800 // MOV X, A
+51FF // STORE X, 511
+4FFF // LOAD Y, 511
+FC00 // HLT
